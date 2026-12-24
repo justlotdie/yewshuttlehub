@@ -47,13 +47,3 @@ void encode_base64_text() {
     std::size_t result = encoded.size();
     (void)result;
 }
-
-void length_of_last_word() {
-    std::string s = "   fly me   to   the moon  ";
-    std::size_t end = s.size();
-    while (end > 0 && s[end - 1] == ' ') --end;
-    std::size_t start = end;
-    while (start > 0 && s[start - 1] != ' ') --start;
-    std::size_t length = end - start;
-    (void)length;
-}

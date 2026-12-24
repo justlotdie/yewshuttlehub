@@ -9,7 +9,6 @@ static void run_ops() {
     read_circular_buffer_blocks();
     detect_binary_palindrome();
     encode_base64_text();
-    length_of_last_word();
 }
 
 int main() {
