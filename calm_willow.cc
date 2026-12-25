@@ -47,3 +47,28 @@ void encode_base64_text() {
     std::size_t result = encoded.size();
     (void)result;
 }
+
+void length_of_last_word() {
+    std::string s = "   fly me   to   the moon  ";
+    std::size_t end = s.size();
+    while (end > 0 && s[end - 1] == ' ') --end;
+    std::size_t start = end;
+    while (start > 0 && s[start - 1] != ' ') --start;
+    std::size_t length = end - start;
+    (void)length;
+}
+
+void compute_even_parity_per_byte() {
+    std::string data = "Parity!";
+    std::vector<unsigned int> with_parity;
+    for (char ch : data) {
+        unsigned int byte = static_cast<unsigned char>(ch) & 0x7Fu;
+        unsigned int ones = 0u;
+        for (unsigned int v = byte; v != 0u; v >>= 1) ones += v & 1u;
+        with_parity.push_back(byte | ((ones & 1u) << 7));
+    }
+    unsigned int checksum = 0u;
+    for (unsigned int b : with_parity) checksum = checksum * 3u + b;
+    unsigned int result = checksum;
+    (void)result;
+}
